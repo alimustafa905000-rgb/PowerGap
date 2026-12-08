@@ -1,9 +1,10 @@
 import { buildPlan } from './scheduler.js';
 import { parseOutages } from './input.js';
 import { parseTime, formatTime } from './time.js';
+import { loadTasks, saveTasks } from './storage.js';
 
 const $ = (id) => document.getElementById(id);
-let tasks = [];
+let tasks = loadTasks();
 
 function item(text) {
   const li = document.createElement('li');
@@ -12,6 +13,7 @@ function item(text) {
 }
 
 function render() {
+  saveTasks(tasks);
   $('error').textContent = '';
   $('plan').replaceChildren();
   $('skipped').replaceChildren();
