@@ -12,3 +12,13 @@ export function mergeOutages(outages) {
   }
   return merged;
 }
+
+/** True if the electricity is off at any point in [start, end). */
+export function hitsOutage(start, end, outages) {
+  return outages.some((o) => start < o.end && end > o.start);
+}
+
+/** True if the electricity is off during the given minute. */
+export function isOff(minute, outages) {
+  return outages.some((o) => minute >= o.start && minute < o.end);
+}
