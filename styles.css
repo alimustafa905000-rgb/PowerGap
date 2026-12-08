@@ -1,0 +1,8 @@
+:root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --accent: #fbbf24; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+main { max-width: 760px; margin: auto; }
+h1 { color: var(--accent); margin-bottom: 0; }
+.tag { margin-top: 4px; opacity: .7; }
+section { background: var(--card); border-radius: 12px; padding: 16px; margin-top: 16px; }
+h2 { margin-top: 0; font-size: 1.1rem; }
