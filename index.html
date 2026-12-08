@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PowerGap</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>PowerGap</h1>
+    <p class="tag">Plan your day around load-shedding.</p>
+
+    <section>
+      <h2>Power cuts</h2>
+      <label>One per line (start-end)
+        <textarea id="outages" rows="3">09:00-10:00
+13:00-15:00</textarea>
+      </label>
+      <div class="row">
+        <label>Day starts <input id="dayStart" value="08:00"></label>
+        <label>Day ends <input id="dayEnd" value="22:00"></label>
+        <label>Battery (minutes) <input id="capacity" type="number" min="0" value="90"></label>
+      </div>
+      <label class="check"><input id="routerBackup" type="checkbox"> Router has backup power</label>
+    </section>
+
+    <section>
+      <h2>Add a task</h2>
+      <form id="taskForm" class="row">
+        <label>Name <input name="name" required></label>
+        <label>Minutes <input name="minutes" type="number" min="5" step="5" value="60" required></label>
+        <label>Needs <select name="device"><option value="laptop">Laptop</option><option value="mains">Electricity</option><option value="none">Nothing</option></select></label>
+        <label>Priority <select name="priority"><option>high</option><option selected>medium</option><option>low</option></select></label>
+        <label>Deadline <input name="deadline" placeholder="18:00"></label>
+        <label class="check"><input name="internet" type="checkbox"> Internet</label>
+        <button>Add</button>
+      </form>
+      <ul id="tasks"></ul>
+    </section>
+
+    <section>
+      <h2>Your plan</h2>
+      <p id="error" role="alert"></p>
+      <ol id="plan"></ol>
+      <ul id="skipped"></ul>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
