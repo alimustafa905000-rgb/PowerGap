@@ -1,0 +1,7 @@
+{
+  "name": "powergap",
+  "version": "1.0.0",
+  "description": "Plan your day around power cuts",
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
